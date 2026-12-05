@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aygün Örer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, sade, kendinden emin; bir belediye bilişimcisinin kendini tanıttığı sayfa.
+   IDEA: Yumurtalık kıyısı; deniz, güneş ve kale silueti, gün batımı tonları.
+   PICTURE: üstte katmanlı kıyı manzarası (SVG), altında projeler ve hakkımda.
+   COLOUR and TYPE: derin deniz mavisi, kum rengi zemin, güneş turuncusu vurgu; Figtree.
+   LAYOUT: tam genişlik kıyı bandı, sonra tek sütun içerik, telefonda üst üste. */
+:root{--sea:#0d3b66;--sea2:#155a8a;--sand:#faf3e6;--ink:#14213d;--muted:#5b6170;--sun:#f28f3b;--line:#e8dcc6;--card:#fffaf1}
+:root[data-theme=dark]{--sand:#0f1a28;--ink:#eef2f7;--muted:#9aa6b6;--line:#22324a;--card:#132236}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.hero{position:relative;background:var(--sea);color:#fff;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{position:absolute;left:max(5vw,18px);top:clamp(28px,7vw,80px);max-width:560px}
+.hero h1{font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1.03;margin:0;text-wrap:balance}
+.hero p{font-size:clamp(16px,2vw,19px);margin:12px 0 0;opacity:.92;max-width:42ch}
+.tag{display:inline-block;margin-top:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-size:14px}
+.band{padding:clamp(28px,5vw,64px) max(5vw,18px);max-width:1100px;margin:0 auto}
+h2{font-weight:800;font-size:clamp(24px,3.4vw,32px);margin:0 0 6px;line-height:1.1}
+.lead{color:var(--muted);margin:0 0 22px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.p h3{margin:0;font-size:18px;line-height:1.25}
+.p p{margin:0;color:var(--muted);font-size:15px}
+.st{align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.on{background:#d9f2e3;color:#106a3a}.go{background:#fde7d3;color:#9a4a0c}.pl{background:#e2ebf7;color:#1d4f86}
+:root[data-theme=dark] .on{background:#163826;color:#7fe0a8}:root[data-theme=dark] .go{background:#3d2610;color:#f6b37a}:root[data-theme=dark] .pl{background:#172d4a;color:#94bdf0}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.about ul{margin:0;padding-left:20px;color:var(--muted)}.about li{margin:4px 0}
+.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+footer{background:var(--sea);color:#d9e6f5;text-align:center;padding:22px 16px;font-size:14px}
+@media(max-width:700px){
+  .hero .txt{position:static;padding:28px 18px 8px}
+  .about{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){.sunr{animation:glow 6s ease-in-out infinite alternate}@keyframes glow{to{opacity:.55}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="txt">
+    <h1>Aygün Örer</h1>
+    <p>Yumurtalık Belediyesi Bilgi İşlem. Belediyenin işlerini kâğıttan ekrana taşıyan programları planlıyor, kuruyor ve yaşatıyorum.</p>
+    <span class="tag">Yumurtalık, Adana</span>
+  </div>
+  <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Gün batımında Yumurtalık kıyısı, deniz ve kale silueti">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3b66"/><stop offset=".55" stop-color="#3c5f8f"/><stop offset="1" stop-color="#f2a65a"/></linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a"/><stop offset=".6" stop-color="#f6a13c"/><stop offset="1" stop-color="#f28f3b" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5f93"/><stop offset="1" stop-color="#0d3b66"/></linearGradient>
+    </defs>
+    <rect width="1440" height="520" fill="url(#sky)"/>
+    <circle class="sunr" cx="1080" cy="330" r="190" fill="url(#sun)" opacity=".85"/>
+    <circle cx="1080" cy="330" r="78" fill="#ffd27a"/>
+    <path d="M760 360 L790 300 L812 300 L812 276 L834 276 L834 300 L866 300 L866 262 L892 262 L892 240 L916 240 L916 262 L944 262 L944 300 L990 300 L1020 360 Z" fill="#20385a"/>
+    <path d="M760 360 L790 300 L1020 360 Z" fill="#2b4a73" opacity=".6"/>
+    <rect x="0" y="352" width="1440" height="168" fill="url(#sea)"/>
+    <g fill="none" stroke="#ffd27a" stroke-linecap="round" opacity=".7">
+      <path d="M1010 378 h140" stroke-width="5"/><path d="M1030 398 h100" stroke-width="4"/><path d="M1050 418 h60" stroke-width="3"/>
+    </g>
+    <g fill="none" stroke="#7fb2de" stroke-width="3" opacity=".45" stroke-linecap="round">
+      <path d="M80 400 q30 -10 60 0 t60 0"/><path d="M380 440 q30 -10 60 0 t60 0"/><path d="M640 410 q30 -10 60 0 t60 0"/><path d="M1240 450 q30 -10 60 0 t60 0"/>
+    </g>
+    <path d="M0 470 C260 440 520 490 780 470 S1240 450 1440 476 V520 H0Z" fill="#faf3e6"/>
+  </svg>
+</header>
+
+<main>
+  <section class="band">
+    <h2>Üzerinde çalıştığım programlar</h2>
+    <p class="lead">Belediyenin birimleriyle birlikte ihtiyaçları çıkarıyor, yazılım ekibiyle hayata geçiriyoruz. Kimi kullanımda, kimi yapım aşamasında.</p>
+    <div class="grid">
+      <article class="p"><span class="st on">Kullanımda</span><h3>Maaş Takip</h3><p>Net maaş tahakkuku, banka dekontlarının otomatik eşleştirilmesi, personel alacakları ve tazminat taksitleri.</p></article>
+      <article class="p"><span class="st go">Yapılıyor</span><h3>Personel Takip Sistemi</h3><p>Kart okutmalı giriş çıkış, vardiya düzenleri, izin onay akışı, birim bazlı raporlar.</p></article>
+      <article class="p"><span class="st go">Yapılıyor</span><h3>Arşiv Programı</h3><p>Taranan evrakın birim birim sisteme yüklenmesi ve aranabilir hale gelmesi.</p></article>
+      <article class="p"><span class="st pl">Planlanıyor</span><h3>İcra Takip</h3><p>Emlak ve ÇTV borçluları, tebligat süre sayacı, otomatik dolan yazı şablonları.</p></article>
+      <article class="p"><span class="st pl">Planlanıyor</span><h3>Teknik Servis, Satın Alma ve Depo</h3><p>Arıza bildirimi, satın alma onay akışı, depo, envanter ve akaryakıt takibi tek sistemde.</p></article>
+      <article class="p"><span class="st pl">Planlanıyor</span><h3>Cari Takip</h3><p>Belediyenin borçları, sabit gelirler ve maaş ödemeleriyle aylık nakit görünümü.</p></article>
+    </div>
+  </section>
+
+  <section class="band about">
+    <div>
+      <h2>Hakkımda</h2>
+      <p>Yumurtalık Belediyesi Bilgi İşlem'de çalışıyorum. Günlük işim bilgisayarlar, ağ, kameralar ve kart okuyucular kadar, birimlerin işini kolaylaştıracak programları planlamak ve takip etmek.</p>
+      <p>Sahada çalışan arkadaşlardan masa başındaki müdürlüklere kadar herkesin aynı bilgiyi aynı yerde görmesini önemsiyorum.</p>
+    </div>
+    <div>
+      <h2 style="font-size:22px">Neler yapıyorum</h2>
+      <ul>
+        <li>Birim ihtiyaçlarını yazılı hale getirmek</li>
+        <li>Yazılım ekibiyle programları takip etmek</li>
+        <li>Kart okuma cihazları ve kamera kurulumları</li>
+        <li>Sunucu, ağ ve yedekleme düzeni</li>
+        <li>Kullanıcılara programları tanıtmak</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    
+  </section>
+</main>
+<footer>Aygün Örer · Yumurtalık</footer>
+</body>
+</html>
